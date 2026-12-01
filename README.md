@@ -1,11 +1,19 @@
 # pySpectrum
-Python package for calculating the galaxy/halo/dark matter power spectrum and bispectrum. 
+Python package for calculating the galaxy/halo/dark matter power spectrum and bispectrum using the [Scoccimarro (2015)](https://ui.adsabs.harvard.edu/abs/2015PhRvD..92h3532S/abstract) estimator. 
 
 - [Installation](#installation)
 - [Coming Soon](#coming-soon)
+- [Citaton](#citation) 
 - [Contact](#contact) 
 
 ## Installation
+To install the package, simply run 
+```bash
+python -m pip install git+https://github.com/changhoonhahn/pySpectrum.git
+```
+
+There's some complications with using FFTW3 installs. I've listed some examples on different HPCs in [install examples](#install-examples). 
+
 required packages: 
 * numpy 
 * scipy
@@ -13,71 +21,56 @@ required packages:
 * matplotlib
 * f2py
 
-Also requires [`FFTW3`](http://www.fftw.org/install/mac.html). You can also
-install `FFTW3` using [homebrew](https://formulae.brew.sh/formula/fftw).
-
-To install the package, clone the github repo and run setpy.py
-```bash
-git clone https://github.com/changhoonhahn/pySpectrum.git
-cd pySpectrum
-```
-
-At the moment installation is quite janky. You'll need to modify the following
-lines in `setup.py` to point to your fftw3: 
-```python 
-ext = Extension(name='estimator', 
-        sources=['pyspectrum/estimator.f'], 
-        language='f77', 
-        library_dirs = ["/usr/local/lib"], # modify this 
-        libraries = ['fftw3f'], 
-        include_dirs=[np.get_include(), '/usr/local/include'], # modify this 
-        extra_f77_compile_args=['-fcheck=all', '-fallow-argument-mismatch'])
-```
-I've listed some examples on different machines in [setup.py examples](#setup.py-examples). 
-Once you've modified `setup.py` run 
-
-```bash 
-python setup.py install
-```
+Also requires [`FFTW3`](http://www.fftw.org/install/mac.html). On macs, you can install `FFTW3` using [homebrew](https://formulae.brew.sh/formula/fftw).
 
 ## Coming Soon
-* power spectrum quadrupole for periodic box
-* less janky install 
+
+## Citation 
+If you use the package please consider citing 
+
+```
+@article{Scoccimarro_2015,
+   title={Fast estimators for redshift-space clustering},
+   volume={92},
+   ISSN={1550-2368},
+   url={http://dx.doi.org/10.1103/PhysRevD.92.083532},
+   DOI={10.1103/physrevd.92.083532},
+   number={8},
+   journal={Physical Review D},
+   publisher={American Physical Society (APS)},
+   author={Scoccimarro, Román},
+   year={2015},
+   month=Oct }
+```
+and
+```
+@article{Hahn_2020,
+   title={Constraining <i>M</i><sub>ν</sub> with the bispectrum. Part I. Breaking parameter degeneracies},
+   volume={2020},
+   ISSN={1475-7516},
+   url={http://dx.doi.org/10.1088/1475-7516/2020/03/040},
+   DOI={10.1088/1475-7516/2020/03/040},
+   number={03},
+   journal={Journal of Cosmology and Astroparticle Physics},
+   publisher={IOP Publishing},
+   author={Hahn, ChangHoon and Villaescusa-Navarro, Francisco and Castorina, Emanuele and Scoccimarro, Roman},
+   year={2020},
+   month=Mar, pages={040–040} }
+```
 
 ## Contact
 If you have any questions or need help using the package, feel free to contact me at changhoon.hahn@utexas.edu
 
 
 -----
-## setup.py examples 
-**mac with FFTW installed using homebrew**
-```python 
-ext = Extension(name='estimator', 
-        sources=['pyspectrum/estimator.f'], 
-        language='f77', 
-        library_dirs = ["/opt/homebrew/Cellar/fftw/3.3.10_2/lib"],
-        libraries = ['fftw3f'], 
-        include_dirs=[np.get_include(), '/opt/homebrew/Cellar/fftw/3.3.10_2/include'], 
-        extra_f77_compile_args=['-fcheck=all', '-fallow-argument-mismatch'])
-```
+## install examples 
 
-**NERSC Cori**
-```python
-ext = Extension(name='estimator', 
-        sources=['pyspectrum/estimator.f'], 
-        language='f77', 
-        library_dirs = ["/opt/cray/pe/fftw/default/x86_64/lib"],
-        libraries = ['fftw3f'], 
-        include_dirs=[np.get_include(), "/opt/cray/pe/fftw/default/x86_64/include"])
+### TACC 
 ```
+module load fftw3/3.3.10
 
-**Princeton Tiger cluster**
-```python 
-ext = Extension(name='estimator', 
-        sources=['pyspectrum/estimator.f'], 
-        language='f77', 
-        library_dirs = ["/usr/local/fftw/intel-16.0/3.3.4/lib64"], 
-        libraries = ['fftw3f'], 
-        include_dirs=[np.get_include(), "/usr/local/fftw/intel-16.0/3.3.4/include"])
+conda activate ENVNAME
+
+python -m pip install git+https://github.com/changhoonhahn/pySpectrum.git
+
 ```
-
