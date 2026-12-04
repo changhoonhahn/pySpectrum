@@ -356,6 +356,20 @@ def Bk_periodic(xyz, w=None, Lbox=2600, Ngrid=360, step=3, Ncut=3, Nmax=40, fft=
     return bispec
 
 
+def Bk_periodic_threaded(xyz, w=None, Lbox=2600, Ngrid=360, step=3, Ncut=3, Nmax=40,
+        nthreads=None, silent=True, timing=None):
+    ''' multi-threaded drop-in for `Bk_periodic` (fft='pyfftw'): same estimator,
+    inputs and outputs, with the k-shell FFTs threaded through FFTW and the sum
+    over triangles done in parallel with numba. Agrees with `Bk_periodic` to
+    ~1e-12 and is bit-identical across thread counts. Requires numba.
+
+    See `pyspectrum.bk_threaded.Bk_periodic_threaded` for the parameters.
+    '''
+    from .bk_threaded import Bk_periodic_threaded as _bk
+    return _bk(xyz, w=w, Lbox=Lbox, Ngrid=Ngrid, step=step, Ncut=Ncut, Nmax=Nmax,
+               nthreads=nthreads, silent=silent, timing=timing)
+
+
 def _Bk_periodic(delta, Nmax=40, Ncut=3, step=3, fft='pyfftw', nthreads=1, silent=True): 
     ''' Calculate the bispectrum for periodic box given delta(k) 3D field.
     i,j,l are in units of k_fundamental (2pi/Lbox) 

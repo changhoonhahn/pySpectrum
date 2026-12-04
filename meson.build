@@ -71,6 +71,7 @@ py.install_sources(
     'pyspectrum/pyspectrum.py',
     'pyspectrum/util.py',
     'pyspectrum/plots.py',
+    'pyspectrum/bk_threaded.py',
   ],
   subdir: 'pyspectrum',
 )
